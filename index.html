@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIO-OS: If Cells Could Talk</title>
+    <meta name="description" content="Explore the hidden voices of cells in this immersive, futuristic biology laboratory. Discover neurons, macrophages, and more.">
+    <meta name="keywords" content="Biology, Cells, Education, Interactive, Bio-OS, Science, Human Body">
+    <meta name="author" content="BIO-OS Team">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://bio-os.example.com/">
+    <meta property="og:title" content="BIO-OS: If Cells Could Talk">
+    <meta property="og:description" content="Explore the hidden voices of cells in this immersive, futuristic biology laboratory.">
+    <meta property="og:image" content="https://bio-os.example.com/assets/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://bio-os.example.com/">
+    <meta property="twitter:title" content="BIO-OS: If Cells Could Talk">
+    <meta property="twitter:description" content="Explore the hidden voices of cells in this immersive, futuristic biology laboratory.">
+    <meta property="twitter:image" content="https://bio-os.example.com/assets/og-image.jpg">
+
+    <!-- Preconnect & Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Schema.org JSON-LD -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "BIO-OS: If Cells Could Talk",
+      "description": "An interactive holographic biology laboratory to explore human cells and body systems.",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All"
+    }
+    </script>
+</head>
+<body>
+
+    <!-- ====================================================
+         STARTUP SEQUENCE
+         ==================================================== -->
+    <div id="startupOverlay">
+        <div class="su-inner">
+            <div class="su-logo">BIO<span>OS</span></div>
+            <div class="su-version">v7.4.1 — HOLOGRAPHIC LABORATORY KERNEL</div>
+            <div class="su-lines" id="suLines"></div>
+            <div class="su-bar-wrap"><div class="su-bar" id="suBar"></div></div>
+            <div class="su-status" id="suStatus">INITIALIZING BIOLOGICAL DATABASE...</div>
+        </div>
+    </div>
+
+    <!-- ====================================================
+         LABORATUVAR ARAYÜZÜ VE GÖRSEL SİSTEMLER
+         ==================================================== -->
+    <div id="lab-core-interface">
+        <!-- Merkezi Biyolojik Çekirdek -->
+        <div class="central-core-hud">
+            <div class="core-brain-monitor">
+                <div class="scan-line"></div>
+                <div class="status-grid">
+                    <div class="stat-item" id="atp-monitor">ATP: <span class="neon-cyan">STABLE</span></div>
+                    <div class="stat-item" id="oxygen-monitor">O2: <span class="neon-cyan">98%</span></div>
+                    <div class="stat-item" id="neural-monitor">NEURAL: <span class="neon-purple">ACTIVE</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Asistan Paneli -->
+        <div class="ai-assistant-terminal" id="bio-os-terminal">
+            <div class="terminal-header">BIO-OS // NEURAL CORE</div>
+            <div class="terminal-body" id="ai-messages">System initialized...</div>
+        </div>
+
+        <!-- Global Uyarı Sistemi -->
+        <div id="global-alert-overlay" class="hidden">
+            <div class="alert-box">
+                <div class="alert-icon">⚠</div>
+                <div class="alert-text">IMMUNE THREAT DETECTED</div>
+            </div>
+        </div>
+
+        <!-- DNA Veri Akışı Arka Planı -->
+        <div class="dna-data-stream"></div>
+    </div>
+
+    <!-- ====================================================
+         RESEARCHER MODE TOGGLE
+         ==================================================== -->
+    <div id="researcherToggle">
+        <label class="rmode-label">
+            <span class="rmode-visitor" id="rmVisitorLbl">ZİYARETÇİ</span>
+            <input type="checkbox" id="researcherCheckbox" onchange="toggleResearcherMode(this.checked)">
+            <span class="rmode-slider"></span>
+            <span class="rmode-researcher" id="rmResearchLbl">ARAŞTIRMACI</span>
+        </label>
+    </div>
+
+
+    <canvas id="particleCanvas"></canvas>
+    
+    <!-- ====================================================
+         ANA MENÜ (HEADER)
+         ==================================================== -->
+    <header class="main-header">
+        <div class="logo">BIO<span>OS</span></div>
+        <nav class="nav-links">
+            <a href="#meet-cells">Hücreler</a>
+            <a href="#analiz-lab">Laboratuvar</a>
+            <a href="#vucudu-harita">Vücut Haritası</a>
+            <a href="#bio-timeline">Zaman Tüneli</a>
+        </nav>
+        <div class="hamburger" aria-label="Toggle navigation menu" role="button" tabindex="0">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </header>
+
+    <main id="main-content">
+    <div class="hero-section fade-in">
+        <h1 class="hero-title">If Cells Could Talk</h1>
+        <p class="subtitle">Explore the hidden voices of cells</p>
+        <button class="glowing-btn" onclick="document.getElementById('meet-cells').scrollIntoView({behavior: 'smooth'})">Start Exploring</button>
+    </div>
+
+    <section class="cells-section" id="meet-cells">
+        <h2 class="section-title">Meet the Cells</h2>
+        <div class="cells-grid">
+            <div class="cell-card" data-cell="neuron">
+                <div class="card-img-wrapper">
+                    <img src="assets/neuron.png" alt="Neuron" class="cell-img">
+                    <button class="research-btn" onclick="event.stopPropagation(); openResearchArchive('neuron')">
+                        <span class="research-icon">⬡</span> Araştırma Dosyası
+                    </button>
+                </div>
+                <h3 class="cell-name">Neuron</h3>
+                <p class="cell-desc">Transmitting signals across the nervous system.</p>
+            </div>
+            <div class="cell-card" data-cell="red_blood_cell">
+                <div class="card-img-wrapper">
+                    <img src="assets/red_blood_cell.png" alt="Red Blood Cell" class="cell-img">
+                    <button class="research-btn" onclick="event.stopPropagation(); openResearchArchive('red_blood_cell')">
+                        <span class="research-icon">⬡</span> Araştırma Dosyası
+                    </button>
+                </div>
+                <h3 class="cell-name">Red Blood Cell</h3>
+                <p class="cell-desc">Delivering oxygen throughout the body.</p>
+            </div>
+            <div class="cell-card" data-cell="macrophage">
+                <div class="card-img-wrapper">
+                    <img src="assets/macrophage.png" alt="Macrophage" class="cell-img">
+                    <button class="research-btn" onclick="event.stopPropagation(); openResearchArchive('macrophage')">
+                        <span class="research-icon">⬡</span> Araştırma Dosyası
+                    </button>
+                </div>
+                <h3 class="cell-name">Macrophage</h3>
+                <p class="cell-desc">Defending the body from harmful invaders.</p>
+            </div>
+            <div class="cell-card" data-cell="muscle_cell">
+                <div class="card-img-wrapper">
+                    <img src="assets/muscle_cell.png" alt="Muscle Cell" class="cell-img">
+                    <button class="research-btn" onclick="event.stopPropagation(); openResearchArchive('muscle_cell')">
+                        <span class="research-icon">⬡</span> Araştırma Dosyası
+                    </button>
+                </div>
+                <h3 class="cell-name">Muscle Cell</h3>
+                <p class="cell-desc">Generating movement and strength.</p>
+            </div>
+            <div class="cell-card" data-cell="plant_cell">
+                <div class="card-img-wrapper">
+                    <img src="assets/plant_cell.png" alt="Plant Cell" class="cell-img">
+                    <button class="research-btn" onclick="event.stopPropagation(); openResearchArchive('plant_cell')">
+                        <span class="research-icon">⬡</span> Araştırma Dosyası
+                    </button>
+                </div>
+                <h3 class="cell-name">Plant Cell</h3>
+                <p class="cell-desc">Producing energy from sunlight.</p>
+            </div>
+            <div class="cell-card" data-cell="mitochondria">
+                <div class="card-img-wrapper">
+                    <img src="assets/mitochondria.png" alt="Mitochondria" class="cell-img">
+                    <button class="research-btn" onclick="event.stopPropagation(); openResearchArchive('mitochondria')">
+                        <span class="research-icon">⬡</span> Araştırma Dosyası
+                    </button>
+                </div>
+                <h3 class="cell-name">Mitochondria</h3>
+                <p class="cell-desc">Powering the cell with energy.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HÜCRE ANALİZ LABORATUVARI ===== -->
+    <section class="lab-section" id="analiz-lab">
+
+        <!-- HUD scanline overlay -->
+        <div class="lab-scanline" aria-hidden="true"></div>
+
+        <!-- Section Header -->
+        <div class="lab-header">
+            <div class="lab-status-bar">
+                <span class="lab-dot blink"></span>
+                <span class="lab-status-text">SİSTEM AKTİF</span>
+                <span class="lab-divider">|</span>
+                <span class="lab-status-text" id="labClock"></span>
+            </div>
+            <h2 class="section-title lab-title">Hücre Analiz Laboratuvarı</h2>
+            <p class="lab-subtitle">Gelişmiş biyoteknoloji kontrol paneli — bir hücre seçin ve analizini başlatın</p>
+        </div>
+
+        <!-- Cell Selector Grid -->
+        <div class="lab-selector-grid">
+            <button class="lab-cell-btn active" data-lab-cell="neuron" id="labBtn-neuron">
+                <img src="assets/neuron.png" alt="Nöron">
+                <span>Nöron</span>
+                <div class="lab-btn-glow"></div>
+            </button>
+            <button class="lab-cell-btn" data-lab-cell="red_blood_cell" id="labBtn-red_blood_cell">
+                <img src="assets/red_blood_cell.png" alt="Alyuvar">
+                <span>Alyuvar</span>
+                <div class="lab-btn-glow"></div>
+            </button>
+            <button class="lab-cell-btn" data-lab-cell="macrophage" id="labBtn-macrophage">
+                <img src="assets/macrophage.png" alt="Makrofaj">
+                <span>Makrofaj</span>
+                <div class="lab-btn-glow"></div>
+            </button>
+            <button class="lab-cell-btn" data-lab-cell="muscle_cell" id="labBtn-muscle_cell">
+                <img src="assets/muscle_cell.png" alt="Kas Hücresi">
+                <span>Kas Hücresi</span>
+                <div class="lab-btn-glow"></div>
+            </button>
+            <button class="lab-cell-btn" data-lab-cell="plant_cell" id="labBtn-plant_cell">
+                <img src="assets/plant_cell.png" alt="Bitki Hücresi">
+                <span>Bitki Hücresi</span>
+                <div class="lab-btn-glow"></div>
+            </button>
+            <button class="lab-cell-btn" data-lab-cell="mitochondria" id="labBtn-mitochondria">
+                <img src="assets/mitochondria.png" alt="Mitokondri">
+                <span>Mitokondri</span>
+                <div class="lab-btn-glow"></div>
+            </button>
+        </div>
+
+        <!-- Mode Toggle -->
+        <div class="lab-mode-toggle">
+            <button class="mode-btn active" id="modeSingle">Tek Hücre Analizi</button>
+            <button class="mode-btn" id="modeCompare">Karşılaştırma Modu</button>
+        </div>
+
+        <!-- ===== SINGLE CELL VIEW ===== -->
+        <div class="lab-dashboard" id="singleView">
+            <div class="dashboard-left">
+                <div class="cell-viewer">
+                    <div class="viewer-ring ring1"></div>
+                    <div class="viewer-ring ring2"></div>
+                    <div class="viewer-ring ring3"></div>
+                    <img src="assets/neuron.png" alt="" id="labMainImg" class="lab-cell-img">
+                    <div class="viewer-label">CANLI GÖRÜNTÜ</div>
+                </div>
+                <div class="info-cards">
+                    <div class="info-card">
+                        <span class="info-label">Hücre Türü</span>
+                        <span class="info-value" id="labTur">—</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Bulunduğu Sistem</span>
+                        <span class="info-value" id="labSistem">—</span>
+                    </div>
+                    <div class="info-card">
+                        <span class="info-label">Yaşam Süresi</span>
+                        <span class="info-value" id="labYasam">—</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-right">
+                <!-- Görev -->
+                <div class="hud-panel-box">
+                    <h4 class="hud-box-title"><span class="hud-icon">⬡</span> Görevi</h4>
+                    <p id="labGorev" class="hud-box-text">—</p>
+                </div>
+
+                <!-- Stats bars -->
+                <div class="hud-panel-box">
+                    <h4 class="hud-box-title"><span class="hud-icon">◈</span> Performans İstatistikleri</h4>
+                    <div class="stat-row">
+                        <span class="stat-label">Enerji Seviyesi</span>
+                        <div class="stat-bar-track">
+                            <div class="stat-bar-fill" id="barEnerji" style="--target:0%; background: linear-gradient(90deg,#00f3ff,#00bfff);"></div>
+                        </div>
+                        <span class="stat-val" id="valEnerji">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">İletişim Yeteneği</span>
+                        <div class="stat-bar-track">
+                            <div class="stat-bar-fill" id="barIletisim" style="--target:0%; background: linear-gradient(90deg,#bc13fe,#8b00ff);"></div>
+                        </div>
+                        <span class="stat-val" id="valIletisim">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Savunma Gücü</span>
+                        <div class="stat-bar-track">
+                            <div class="stat-bar-fill" id="barSavunma" style="--target:0%; background: linear-gradient(90deg,#00ffaa,#00c77a);"></div>
+                        </div>
+                        <span class="stat-val" id="valSavunma">0%</span>
+                    </div>
+                </div>
+
+                <!-- Circular indicators -->
+                <div class="hud-panel-box">
+                    <h4 class="hud-box-title"><span class="hud-icon">◉</span> Aktivite Göstergeleri</h4>
+                    <div class="circles-row">
+                        <div class="circle-wrap">
+                            <svg class="circle-svg" viewBox="0 0 80 80">
+                                <circle class="circle-bg" cx="40" cy="40" r="34"/>
+                                <circle class="circle-fg" id="circEnerji" cx="40" cy="40" r="34" stroke="#00f3ff"/>
+                            </svg>
+                            <span class="circle-pct" id="pctEnerji">0%</span>
+                            <span class="circle-lbl">Enerji</span>
+                        </div>
+                        <div class="circle-wrap">
+                            <svg class="circle-svg" viewBox="0 0 80 80">
+                                <circle class="circle-bg" cx="40" cy="40" r="34"/>
+                                <circle class="circle-fg" id="circIletisim" cx="40" cy="40" r="34" stroke="#bc13fe"/>
+                            </svg>
+                            <span class="circle-pct" id="pctIletisim">0%</span>
+                            <span class="circle-lbl">İletişim</span>
+                        </div>
+                        <div class="circle-wrap">
+                            <svg class="circle-svg" viewBox="0 0 80 80">
+                                <circle class="circle-bg" cx="40" cy="40" r="34"/>
+                                <circle class="circle-fg" id="circSavunma" cx="40" cy="40" r="34" stroke="#00ffaa"/>
+                            </svg>
+                            <span class="circle-pct" id="pctSavunma">0%</span>
+                            <span class="circle-lbl">Savunma</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fun Fact -->
+                <div class="hud-panel-box fun-fact-box">
+                    <h4 class="hud-box-title"><span class="hud-icon">★</span> Eğlenceli Bilgi</h4>
+                    <p id="labFunFact" class="hud-box-text">—</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== COMPARISON VIEW ===== -->
+        <div class="lab-compare-view hidden" id="compareView">
+            <div class="compare-instructions">İki hücreyi seçin ve karşılaştırın</div>
+            <div class="compare-selectors">
+                <div class="compare-slot">
+                    <p class="slot-label">1. Hücre</p>
+                    <div class="compare-mini-grid" id="cmpGrid1">
+                        <button class="cmp-btn active" data-cmp="1" data-lab-cell="neuron"><img src="assets/neuron.png"><span>Nöron</span></button>
+                        <button class="cmp-btn" data-cmp="1" data-lab-cell="red_blood_cell"><img src="assets/red_blood_cell.png"><span>Alyuvar</span></button>
+                        <button class="cmp-btn" data-cmp="1" data-lab-cell="macrophage"><img src="assets/macrophage.png"><span>Makrofaj</span></button>
+                        <button class="cmp-btn" data-cmp="1" data-lab-cell="muscle_cell"><img src="assets/muscle_cell.png"><span>Kas Hücresi</span></button>
+                        <button class="cmp-btn" data-cmp="1" data-lab-cell="plant_cell"><img src="assets/plant_cell.png"><span>Bitki H.</span></button>
+                        <button class="cmp-btn" data-cmp="1" data-lab-cell="mitochondria"><img src="assets/mitochondria.png"><span>Mitokondri</span></button>
+                    </div>
+                </div>
+                <div class="vs-divider">VS</div>
+                <div class="compare-slot">
+                    <p class="slot-label">2. Hücre</p>
+                    <div class="compare-mini-grid" id="cmpGrid2">
+                        <button class="cmp-btn" data-cmp="2" data-lab-cell="neuron"><img src="assets/neuron.png"><span>Nöron</span></button>
+                        <button class="cmp-btn active" data-cmp="2" data-lab-cell="red_blood_cell"><img src="assets/red_blood_cell.png"><span>Alyuvar</span></button>
+                        <button class="cmp-btn" data-cmp="2" data-lab-cell="macrophage"><img src="assets/macrophage.png"><span>Makrofaj</span></button>
+                        <button class="cmp-btn" data-cmp="2" data-lab-cell="muscle_cell"><img src="assets/muscle_cell.png"><span>Kas Hücresi</span></button>
+                        <button class="cmp-btn" data-cmp="2" data-lab-cell="plant_cell"><img src="assets/plant_cell.png"><span>Bitki H.</span></button>
+                        <button class="cmp-btn" data-cmp="2" data-lab-cell="mitochondria"><img src="assets/mitochondria.png"><span>Mitokondri</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Cards -->
+            <div class="compare-panels">
+                <div class="cmp-panel" id="cmpPanel1">
+                    <img src="assets/neuron.png" alt="" id="cmpImg1" class="cmp-img">
+                    <h3 id="cmpName1" class="cmp-name">—</h3>
+                    <div class="cmp-stat-row"><span>Enerji</span>   <div class="cmp-bar-track"><div class="cmp-bar-fill cmp-blue" id="c1Enerji"></div></div><span class="cmp-val" id="cv1Enerji">0%</span></div>
+                    <div class="cmp-stat-row"><span>İletişim</span> <div class="cmp-bar-track"><div class="cmp-bar-fill cmp-purple" id="c1Iletisim"></div></div><span class="cmp-val" id="cv1Iletisim">0%</span></div>
+                    <div class="cmp-stat-row"><span>Savunma</span>  <div class="cmp-bar-track"><div class="cmp-bar-fill cmp-green" id="c1Savunma"></div></div><span class="cmp-val" id="cv1Savunma">0%</span></div>
+                    <p class="cmp-gorev" id="cmpGorev1">—</p>
+                </div>
+                <div class="cmp-center-col">
+                    <div class="cmp-label-col">
+                        <span>Enerji Seviyesi</span>
+                        <span>İletişim Yeteneği</span>
+                        <span>Savunma Gücü</span>
+                    </div>
+                </div>
+                <div class="cmp-panel" id="cmpPanel2">
+                    <img src="assets/red_blood_cell.png" alt="" id="cmpImg2" class="cmp-img">
+                    <h3 id="cmpName2" class="cmp-name">—</h3>
+                    <div class="cmp-stat-row reverse"><span class="cmp-val" id="cv2Enerji">0%</span><div class="cmp-bar-track"><div class="cmp-bar-fill cmp-blue" id="c2Enerji"></div></div><span>Enerji</span></div>
+                    <div class="cmp-stat-row reverse"><span class="cmp-val" id="cv2Iletisim">0%</span><div class="cmp-bar-track"><div class="cmp-bar-fill cmp-purple" id="c2Iletisim"></div></div><span>İletişim</span></div>
+                    <div class="cmp-stat-row reverse"><span class="cmp-val" id="cv2Savunma">0%</span><div class="cmp-bar-track"><div class="cmp-bar-fill cmp-green" id="c2Savunma"></div></div><span>Savunma</span></div>
+                    <p class="cmp-gorev" id="cmpGorev2">—</p>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ===== İNSAN VÜCUDU HÜCRE HARİTASI ===== -->
+    <section class="bodymap-section" id="vucudu-harita">
+        <div class="bodymap-scanline" aria-hidden="true"></div>
+        <div class="bodymap-header">
+            <div class="lab-status-bar">
+                <span class="lab-dot blink"></span>
+                <span class="lab-status-text">MED-SYS v2.4</span>
+                <span class="lab-divider">|</span>
+                <span class="lab-status-text">TIBBİ TARAMA AKTİF</span>
+            </div>
+            <h2 class="section-title">İnsan Vücudu Hücre Haritası</h2>
+            <p class="bodymap-subtitle">Vücudun farklı bölgelerine tıklayarak hücre haritasını keşfet</p>
+        </div>
+
+        <div class="bodymap-layout">
+            <!-- SVG Body -->
+            <div class="bodymap-body-container">
+                <div class="hud-corner hud-tl"></div>
+                <div class="hud-corner hud-tr"></div>
+                <div class="hud-corner hud-bl"></div>
+                <div class="hud-corner hud-br"></div>
+                <svg class="body-svg anatomy-svg" viewBox="0 0 360 700" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <filter id="af-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                        <filter id="af-soft"><feGaussianBlur stdDeviation="1.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                        <radialGradient id="bodyGrad" cx="50%" cy="38%" r="55%"><stop offset="0%" stop-color="#0d2040"/><stop offset="100%" stop-color="#030810"/></radialGradient>
+                        <radialGradient id="headGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#0e2244"/><stop offset="100%" stop-color="#030810"/></radialGradient>
+                    </defs>
+
+                    <!-- BODY SILHOUETTE - realistic proportions -->
+                    <g class="af-body-group" filter="url(#af-glow)">
+                        <!-- Head -->
+                        <ellipse cx="180" cy="72" rx="52" ry="60" fill="url(#headGrad)" stroke="rgba(0,243,255,0.5)" stroke-width="1.5"/>
+                        <!-- Neck -->
+                        <path d="M160,128 L200,128 L202,158 L158,158Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.35)" stroke-width="1.2"/>
+                        <!-- Torso -->
+                        <path d="M90,162 C72,170 62,195 64,225 C66,252 74,278 80,302 L84,390 C86,415 92,435 100,450 L260,450 C268,435 274,415 276,390 L280,302 C286,278 294,252 296,225 C298,195 288,170 270,162 C245,154 215,150 180,148 C145,150 115,154 90,162Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.45)" stroke-width="1.5"/>
+                        <!-- Left upper arm -->
+                        <path d="M90,168 C74,178 56,198 44,222 C34,244 32,270 36,292 C38,306 44,318 54,326 L72,318 C64,308 60,294 60,280 C60,258 68,236 82,216 C90,202 100,192 112,186Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.35)" stroke-width="1.2"/>
+                        <!-- Left forearm -->
+                        <path d="M54,326 C46,348 42,372 42,396 C42,414 46,430 52,442 L70,434 C66,422 64,408 64,396 C64,374 68,350 76,330Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.3)" stroke-width="1.2"/>
+                        <!-- Right upper arm -->
+                        <path d="M270,168 C286,178 304,198 316,222 C326,244 328,270 324,292 C322,306 316,318 306,326 L288,318 C296,308 300,294 300,280 C300,258 292,236 278,216 C270,202 260,192 248,186Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.35)" stroke-width="1.2"/>
+                        <!-- Right forearm -->
+                        <path d="M306,326 C314,348 318,372 318,396 C318,414 314,430 308,442 L290,434 C294,422 296,408 296,396 C296,374 292,350 284,330Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.3)" stroke-width="1.2"/>
+                        <!-- Left leg -->
+                        <path d="M134,448 C128,476 122,514 118,550 C114,582 112,610 112,638 L152,638 C154,610 156,582 160,550 C164,514 168,476 170,448Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.38)" stroke-width="1.2"/>
+                        <!-- Left calf -->
+                        <path d="M112,638 C111,655 110,672 110,686 L152,686 C154,672 154,655 152,638Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.3)" stroke-width="1.2"/>
+                        <!-- Right leg -->
+                        <path d="M226,448 C232,476 238,514 242,550 C246,582 248,610 248,638 L208,638 C206,610 204,582 200,550 C196,514 192,476 190,448Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.38)" stroke-width="1.2"/>
+                        <!-- Right calf -->
+                        <path d="M248,638 C249,655 250,672 250,686 L208,686 C206,672 206,655 208,638Z" fill="url(#bodyGrad)" stroke="rgba(0,243,255,0.3)" stroke-width="1.2"/>
+                    </g>
+
+                    <!-- BRAIN ANATOMY -->
+                    <g class="af-brain-layer" filter="url(#af-soft)">
+                        <ellipse cx="180" cy="68" rx="38" ry="42" fill="rgba(0,243,255,0.05)" stroke="none"/>
+                        <path class="af-neural" d="M180,30 C163,36 150,50 148,66 C146,82 156,94 170,96"/>
+                        <path class="af-neural" d="M180,30 C197,36 210,50 212,66 C214,82 204,94 190,96"/>
+                        <path class="af-neural" d="M150,62 C158,55 168,52 180,52 C192,52 202,55 210,62"/>
+                        <path class="af-neural" d="M148,78 C154,70 163,66 174,66"/>
+                        <path class="af-neural" d="M212,78 C206,70 197,66 186,66"/>
+                        <ellipse cx="180" cy="70" rx="15" ry="18" fill="rgba(0,243,255,0.14)" stroke="rgba(0,243,255,0.35)" stroke-width="1"/>
+                    </g>
+
+                    <!-- SPINE -->
+                    <line x1="180" y1="155" x2="180" y2="448" stroke="rgba(0,243,255,0.12)" stroke-width="2" stroke-dasharray="6,5"/>
+
+                    <!-- LUNGS (breathing animation class) -->
+                    <g class="af-lung-layer af-breathe">
+                        <path class="af-lung" d="M108,180 C100,195 96,218 98,244 C100,268 110,288 122,302 C130,314 140,320 150,316 C160,312 166,300 166,282 L166,198 C166,184 156,177 146,180Z"/>
+                        <path class="af-lung" d="M252,180 C260,195 264,218 262,244 C260,268 250,288 238,302 C230,314 220,320 210,316 C200,312 194,300 194,282 L194,198 C194,184 204,177 214,180Z"/>
+                        <line x1="118" y1="198" x2="118" y2="298" stroke="rgba(100,210,255,0.1)" stroke-width="1"/>
+                        <line x1="130" y1="192" x2="130" y2="308" stroke="rgba(100,210,255,0.1)" stroke-width="1"/>
+                        <line x1="142" y1="188" x2="142" y2="314" stroke="rgba(100,210,255,0.1)" stroke-width="1"/>
+                        <line x1="242" y1="198" x2="242" y2="298" stroke="rgba(100,210,255,0.1)" stroke-width="1"/>
+                        <line x1="230" y1="192" x2="230" y2="308" stroke="rgba(100,210,255,0.1)" stroke-width="1"/>
+                        <line x1="218" y1="188" x2="218" y2="314" stroke="rgba(100,210,255,0.1)" stroke-width="1"/>
+                    </g>
+
+                    <!-- HEART (with heartbeat animation) -->
+                    <g class="af-heart-layer">
+                        <path class="af-heart" d="M174,228 C170,216 158,210 146,213 C134,217 128,230 128,242 C128,258 142,272 158,282 L174,292 L190,282 C206,272 220,258 220,242 C220,230 214,217 202,213 C190,210 178,216 174,228Z"/>
+                        <path class="af-heart-pulse" d="M174,228 C170,216 158,210 146,213 C134,217 128,230 128,242 C128,258 142,272 158,282 L174,292 L190,282 C206,272 220,258 220,242 C220,230 214,217 202,213 C190,210 178,216 174,228Z"/>
+                        <path class="af-vessel af-main-vessel" d="M174,238 C170,222 172,205 180,198 C188,191 198,198 200,212"/>
+                        <path class="af-vessel af-main-vessel" d="M180,198 L180,448"/>
+                    </g>
+
+                    <!-- BLOOD VESSELS -->
+                    <g class="af-blood-layer">
+                        <path class="af-vessel" d="M158,192 C138,212 116,236 100,262 C88,284 84,310 86,336"/>
+                        <path class="af-vessel" d="M202,192 C222,212 244,236 260,262 C272,284 276,310 274,336"/>
+                        <path class="af-vessel" d="M168,448 C160,478 150,516 140,552 C132,582 128,612 128,644"/>
+                        <path class="af-vessel" d="M192,448 C200,478 210,516 220,552 C228,582 232,612 232,644"/>
+                        <path class="af-vessel" d="M180,420 C172,432 168,442 168,448"/>
+                        <path class="af-vessel" d="M180,420 C188,432 192,442 192,448"/>
+                    </g>
+
+                    <!-- DIGESTIVE SYSTEM -->
+                    <g class="af-digestive-layer">
+                        <path class="af-stomach" d="M158,312 C150,322 146,336 150,350 C154,364 168,372 182,370 C196,368 206,356 204,340 C202,324 190,312 176,312Z"/>
+                        <path class="af-intestine" d="M150,374 C144,390 148,408 160,414 C172,420 186,414 190,402 C194,390 188,378 176,376 C164,374 156,382 156,392 C156,402 164,408 176,406 C188,404 194,396 190,386"/>
+                        <path class="af-colon" d="M144,418 C142,434 148,446 160,448 L200,448 C212,446 218,434 216,418 C214,404 204,396 192,396"/>
+                    </g>
+
+                    <!-- MUSCLE HIGHLIGHTS -->
+                    <g class="af-muscle-layer">
+                        <ellipse class="af-muscle" cx="62" cy="255" rx="18" ry="30"/>
+                        <ellipse class="af-muscle" cx="298" cy="255" rx="18" ry="30"/>
+                        <path class="af-muscle" d="M100,178 C100,178 136,196 164,196 L164,238 C152,250 128,248 112,232 C98,216 98,196 100,178Z"/>
+                        <path class="af-muscle" d="M260,178 C260,178 224,196 196,196 L196,238 C208,250 232,248 248,232 C262,216 262,196 260,178Z"/>
+                        <ellipse class="af-muscle" cx="134" cy="516" rx="20" ry="44"/>
+                        <ellipse class="af-muscle" cx="226" cy="516" rx="20" ry="44"/>
+                    </g>
+
+                    <!-- IMMUNE / LYMPH NODES -->
+                    <g class="af-immune-layer">
+                        <circle class="af-lymph" cx="122" cy="198" r="5"/>
+                        <circle class="af-lymph" cx="238" cy="198" r="5"/>
+                        <circle class="af-lymph" cx="108" cy="310" r="4"/>
+                        <circle class="af-lymph" cx="252" cy="310" r="4"/>
+                        <circle class="af-lymph" cx="140" cy="448" r="5"/>
+                        <circle class="af-lymph" cx="220" cy="448" r="5"/>
+                        <path class="af-lymph-vessel" d="M122,198 C130,254 136,330 140,448"/>
+                        <path class="af-lymph-vessel" d="M238,198 C230,254 224,330 220,448"/>
+                        <path class="af-lymph-vessel" d="M122,198 L238,198"/>
+                    </g>
+
+                    <!-- SCAN LINE -->
+                    <rect class="bm-scan-line" x="64" y="0" width="232" height="2" rx="1"/>
+
+                    <!-- HOTSPOTS (7 regions) -->
+                    <g class="bm-hotspot" data-region="brain" tabindex="0">
+                        <circle cx="180" cy="58" r="22" fill="rgba(0,243,255,0.06)" stroke="rgba(0,243,255,0.55)" stroke-width="1.5" class="hs-ring"/>
+                        <circle cx="180" cy="58" r="22" fill="none" stroke="rgba(0,243,255,0.3)" stroke-width="1" class="hs-pulse-ring"/>
+                        <circle cx="180" cy="58" r="6" fill="#00f3ff" class="hs-dot"/>
+                        <line x1="202" y1="58" x2="218" y2="58" stroke="rgba(0,243,255,0.5)" stroke-width="1"/>
+                        <text x="221" y="62" class="hs-lbl" fill="rgba(0,243,255,0.9)" font-size="10">BEYİN</text>
+                    </g>
+                    <g class="bm-hotspot" data-region="heart" tabindex="0">
+                        <circle cx="148" cy="250" r="20" fill="rgba(255,68,102,0.06)" stroke="rgba(255,68,102,0.55)" stroke-width="1.5" class="hs-ring"/>
+                        <circle cx="148" cy="250" r="20" fill="none" stroke="rgba(255,68,102,0.3)" stroke-width="1" class="hs-pulse-ring"/>
+                        <circle cx="148" cy="250" r="6" fill="#ff4466" class="hs-dot"/>
+                        <line x1="128" y1="250" x2="112" y2="250" stroke="rgba(255,68,102,0.5)" stroke-width="1"/>
+                        <text x="110" y="254" class="hs-lbl" fill="rgba(255,100,130,0.9)" font-size="10" text-anchor="end">KALP</text>
+                    </g>
+                    <g class="bm-hotspot" data-region="lungs" tabindex="0">
+                        <circle cx="228" cy="248" r="20" fill="rgba(80,180,255,0.06)" stroke="rgba(80,180,255,0.55)" stroke-width="1.5" class="hs-ring"/>
+                        <circle cx="228" cy="248" r="20" fill="none" stroke="rgba(80,180,255,0.3)" stroke-width="1" class="hs-pulse-ring"/>
+                        <circle cx="228" cy="248" r="6" fill="#50b4ff" class="hs-dot"/>
+                        <line x1="248" y1="248" x2="263" y2="248" stroke="rgba(80,180,255,0.5)" stroke-width="1"/>
+                        <text x="266" y="252" class="hs-lbl" fill="rgba(80,180,255,0.9)" font-size="10">AKCİĞER</text>
+                    </g>
+                    <g class="bm-hotspot" data-region="blood" tabindex="0">
+                        <circle cx="180" cy="380" r="20" fill="rgba(255,30,60,0.06)" stroke="rgba(255,30,60,0.5)" stroke-width="1.5" class="hs-ring"/>
+                        <circle cx="180" cy="380" r="20" fill="none" stroke="rgba(255,30,60,0.3)" stroke-width="1" class="hs-pulse-ring"/>
+                        <circle cx="180" cy="380" r="6" fill="#ff2244" class="hs-dot"/>
+                        <line x1="200" y1="380" x2="215" y2="380" stroke="rgba(255,30,60,0.5)" stroke-width="1"/>
+                        <text x="218" y="384" class="hs-lbl" fill="rgba(255,80,100,0.9)" font-size="9">KAN SİSTEMİ</text>
+                    </g>
+                    <g class="bm-hotspot" data-region="muscles" tabindex="0">
+                        <circle cx="314" cy="255" r="18" fill="rgba(188,19,254,0.06)" stroke="rgba(188,19,254,0.55)" stroke-width="1.5" class="hs-ring"/>
+                        <circle cx="314" cy="255" r="18" fill="none" stroke="rgba(188,19,254,0.3)" stroke-width="1" class="hs-pulse-ring"/>
+                        <circle cx="314" cy="255" r="6" fill="#bc13fe" class="hs-dot"/>
+                        <text x="314" y="241" class="hs-lbl" fill="rgba(210,80,255,0.9)" font-size="9" text-anchor="middle">KAS</text>
+                    </g>
+                    <g class="bm-hotspot" data-region="immune" tabindex="0">
+                        <circle cx="254" cy="340" r="18" fill="rgba(0,255,170,0.06)" stroke="rgba(0,255,170,0.55)" stroke-width="1.5" class="hs-ring"/>
+                        <circle cx="254" cy="340" r="18" fill="none" stroke="rgba(0,255,170,0.3)" stroke-width="1" class="hs-pulse-ring"/>
+                        <circle cx="254" cy="340" r="6" fill="#00ffaa" class="hs-dot"/>
+                        <line x1="272" y1="340" x2="286" y2="340" stroke="rgba(0,255,170,0.5)" stroke-width="1"/>
+                        <text x="289" y="344" class="hs-lbl" fill="rgba(0,255,170,0.9)" font-size="9">BAĞIŞIKLIK</text>
+                    </g>
+                    <g class="bm-hotspot" data-region="digestive" tabindex="0">
+                        <circle cx="180" cy="430" r="18" fill="rgba(255,180,0,0.06)" stroke="rgba(255,180,0,0.5)" stroke-width="1.5" class="hs-ring"/>
+                        <circle cx="180" cy="430" r="18" fill="none" stroke="rgba(255,180,0,0.3)" stroke-width="1" class="hs-pulse-ring"/>
+                        <circle cx="180" cy="430" r="6" fill="#ffb400" class="hs-dot"/>
+                        <line x1="198" y1="430" x2="212" y2="430" stroke="rgba(255,180,0,0.5)" stroke-width="1"/>
+                        <text x="215" y="434" class="hs-lbl" fill="rgba(255,200,50,0.9)" font-size="9">SİNDİRİM</text>
+                    </g>
+                </svg>
+            </div>
+
+
+            <!-- Info Panel -->
+            <div class="bodymap-panel" id="bodymapPanel">
+                <div class="panel-default-state" id="bmPanelDefault">
+                    <div class="panel-default-icon">⊕</div>
+                    <p class="panel-default-text">Vücut haritasından bir bölgeye tıklayarak<br>detaylı hücre analizini başlatın</p>
+                    <div class="panel-hint">← Bir bölge seçin</div>
+                </div>
+                <div class="panel-active-state hidden" id="bmPanelContent">
+                    <div class="panel-topbar">
+                        <div class="panel-topbar-left">
+                            <span class="panel-icon" id="bmIcon"></span>
+                            <h3 class="panel-title" id="bmTitle"></h3>
+                        </div>
+                        <button class="panel-close" id="bmClose">✕</button>
+                    </div>
+                    <p class="panel-desc" id="bmDesc"></p>
+                    <div class="panel-cells-wrap">
+                        <h4 class="panel-cells-label">⬡ Bu Bölgedeki Hücreler</h4>
+                        <div class="panel-cells-list" id="bmCells"></div>
+                    </div>
+                    <div class="panel-details-grid" id="bmDetails"></div>
+                    <div class="panel-factbox" id="bmFact"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cinematic Biotechnology Module (Expanded cellModal) -->
+    <div class="modal-overlay" id="cellModal">
+        <div class="bio-module-content pulse-glow">
+            <button class="close-btn" id="closeModal" aria-label="Close modal">&times;</button>
+            <div class="bio-scanline"></div>
+
+            <div class="bio-header">
+                <h2 id="bioName" class="bio-title"></h2>
+                <div class="bio-status-tags">
+                    <span class="bio-tag" id="bioClass"></span>
+                    <span class="bio-tag alert blink" id="bioLiveEvent"></span>
+                </div>
+            </div>
+
+            <div class="bio-grid">
+                <!-- Left: Microscopic View & AI Comm -->
+                <div class="bio-col bio-col-left">
+                    <div class="microscope-view" id="microscopeView">
+                        <div class="ms-target-reticle">
+                            <div class="ret-tl"></div><div class="ret-tr"></div>
+                            <div class="ret-bl"></div><div class="ret-br"></div>
+                        </div>
+                        <img src="" alt="" id="modalImg" class="bio-main-img">
+                        <div class="ms-overlay-data">
+                            <span id="msSize"></span> | <span id="msLifespan"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="bio-panel ai-dialogue-panel">
+                        <h4 class="bp-title"><span class="hud-icon">💬</span> AI Hücre İletişimi</h4>
+                        <div class="dialogue-box">
+                            <p id="modalDialogue" class="typing-text ai-text"></p>
+                        </div>
+                        <div class="cell-comm-network">
+                            <div class="comm-line"></div>
+                            <span class="comm-text" id="bioComm"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle: Live Status & Stats -->
+                <div class="bio-col bio-col-mid">
+                    <div class="bio-panel">
+                        <h4 class="bp-title"><span class="hud-icon">⚡</span> Canlı Biyolojik Durum</h4>
+                        <div class="stat-row">
+                            <span class="stat-label">Enerji (ATP) Seviyesi</span>
+                            <div class="stat-bar-track"><div class="stat-bar-fill" id="bioEnergyBar"></div></div>
+                            <span class="stat-val" id="bioEnergyVal"></span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Oksijen Tüketimi</span>
+                            <div class="stat-bar-track"><div class="stat-bar-fill" id="bioO2Bar"></div></div>
+                            <span class="stat-val" id="bioO2Val"></span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Hücresel Stabilite</span>
+                            <div class="stat-bar-track"><div class="stat-bar-fill" id="bioStabBar"></div></div>
+                            <span class="stat-val" id="bioStabVal"></span>
+                        </div>
+                    </div>
+
+                    <div class="bio-panel">
+                        <h4 class="bp-title"><span class="hud-icon">📊</span> Fütüristik İstatistikler</h4>
+                        <div class="bio-stats-grid">
+                            <div class="bs-item"><span class="bs-lbl">Bölünme</span><span class="bs-val" id="bsDiv"></span></div>
+                            <div class="bs-item"><span class="bs-lbl">Mutasyon</span><span class="bs-val" id="bsMut"></span></div>
+                            <div class="bs-item"><span class="bs-lbl">Yenilenme</span><span class="bs-val" id="bsReg"></span></div>
+                            <div class="bs-item"><span class="bs-lbl">Duyarlılık</span><span class="bs-val" id="bsEnv"></span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Identity & Role -->
+                <div class="bio-col bio-col-right">
+                    <div class="bio-panel identity-panel">
+                        <h4 class="bp-title"><span class="hud-icon">🧬</span> Kimlik Paneli</h4>
+                        <div class="id-data">
+                            <p><strong>Temel Görev:</strong> <span id="bioRole"></span></p>
+                            <p><strong>Bulunduğu Yer:</strong> <span id="bioLoc"></span></p>
+                            <p><strong>İlgili Sistem:</strong> <span id="bioSys"></span></p>
+                        </div>
+                        <div class="bio-discovery">
+                            <strong>Keşif Verisi:</strong> <span id="bioDisc"></span>
+                        </div>
+                        <div class="fun-fact-box">
+                            <strong>Eğlenceli Bilgi:</strong> <span id="modalFunFact"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Holographic Research Archive Modal -->
+    <div class="archive-overlay" id="archiveModal">
+        <div class="archive-content pulse-glow">
+            <div class="archive-scanline"></div>
+            <div class="archive-header">
+                <div class="archive-status">
+                    <span class="archive-dot blink"></span>
+                    <span class="archive-status-text">AKADEMİK KAYNAK KÖŞESİ SİSTEMİ AKTİF</span>
+                </div>
+                <button class="archive-close" id="closeArchiveModal" aria-label="Close archive">✕</button>
+            </div>
+            
+            <div class="archive-body">
+                <div class="archive-left">
+                    <h2 class="archive-title">
+                        <span class="archive-icon">🔬</span>
+                        <span id="archiveCellName">Hücre Adı</span>
+                    </h2>
+                    <p class="archive-subtitle" id="archiveSummary">Araştırma Özeti</p>
+                    
+                    <div class="archive-stats">
+                        <div class="a-stat">
+                            <span class="a-stat-label">Araştırma Zorluğu</span>
+                            <span class="a-stat-value" id="archiveDifficulty">Orta</span>
+                        </div>
+                        <div class="a-stat">
+                            <span class="a-stat-label">İlgili Sistemler</span>
+                            <span class="a-stat-value" id="archiveSystems">Sistem</span>
+                        </div>
+                    </div>
+
+                    <button class="archive-pdf-btn" onclick="generateFuturisticPDF()">
+                        <span class="pdf-icon">📄</span> PDF Olarak İndir
+                    </button>
+                </div>
+                
+                <div class="archive-right">
+                    <!-- Academic References -->
+                    <div class="archive-panel">
+                        <h3 class="archive-panel-title">📚 Akademik Makaleler & Referanslar</h3>
+                        <ul class="archive-list" id="archiveReferences">
+                            <!-- Populated via JS -->
+                        </ul>
+                    </div>
+                    
+                    <!-- Laboratory Protocol -->
+                    <div class="archive-panel">
+                        <h3 class="archive-panel-title">🧪 Laboratuvar Protokolü</h3>
+                        <div class="archive-protocol" id="archiveProtocol">
+                            <!-- Populated via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================
+         BIOLOGICAL TIMELINE
+         ==================================================== -->
+    <section class="bio-timeline-section" id="bio-timeline">
+        <div class="bt-header">
+            <div class="lab-status-bar" style="justify-content:center;margin-bottom:10px;">
+                <span class="lab-dot blink"></span>
+                <span class="lab-status-text">ARŞİV SİSTEMİ AKTİF</span>
+            </div>
+            <h2 class="section-title lab-title">Biyoloji Zaman Tüneli</h2>
+            <p class="lab-subtitle">İnsanlığın hücre bilimine yaptığı en büyük keşifleri holografik arşivden keşfedin</p>
+        </div>
+        <div class="bt-track">
+            <div class="bt-line"></div>
+            <div class="bt-node" data-year="1665">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">1665</span>
+                    <h4 class="btn-title">Hücrenin Keşfi</h4>
+                    <p class="btn-desc">Robert Hooke, mantar dokusunu inceleyerek "hücre" terimini ilk kez kullandı.</p>
+                    <span class="btn-badge">Mikrobiyoloji</span>
+                </div>
+            </div>
+            <div class="bt-node right" data-year="1838">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">1838</span>
+                    <h4 class="btn-title">Hücre Teorisi</h4>
+                    <p class="btn-desc">Schleiden ve Schwann: "Tüm canlılar hücrelerden oluşur."</p>
+                    <span class="btn-badge">Sitoloji</span>
+                </div>
+            </div>
+            <div class="bt-node" data-year="1882">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">1882</span>
+                    <h4 class="btn-title">Makrofajın Keşfi</h4>
+                    <p class="btn-desc">Metchnikoff fagositozu keşfederek bağışıklık sisteminin temelini attı.</p>
+                    <span class="btn-badge">İmmünoloji</span>
+                </div>
+            </div>
+            <div class="bt-node right" data-year="1931">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">1931</span>
+                    <h4 class="btn-title">Elektron Mikroskobu</h4>
+                    <p class="btn-desc">Ernst Ruska, hücre içi yapıların ayrıntılı görüntülenmesini mümkün kıldı.</p>
+                    <span class="btn-badge">Teknoloji</span>
+                </div>
+            </div>
+            <div class="bt-node" data-year="1953">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">1953</span>
+                    <h4 class="btn-title">DNA'nın Çift Sarmalı</h4>
+                    <p class="btn-desc">Watson ve Crick, DNA'nın çift sarmal yapısını ortaya koyarak biyoloji tarihini değiştirdi.</p>
+                    <span class="btn-badge">Genetik</span>
+                </div>
+            </div>
+            <div class="bt-node right" data-year="1970">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">1970</span>
+                    <h4 class="btn-title">ATP Sentez Mekanizması</h4>
+                    <p class="btn-desc">Peter Mitchell, mitokondrinin ATP üretim mekanizmasını açıklayan kemiozmoz teorisini geliştirdi.</p>
+                    <span class="btn-badge">Biyokimya</span>
+                </div>
+            </div>
+            <div class="bt-node" data-year="2003">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">2003</span>
+                    <h4 class="btn-title">İnsan Genomu Tamamlandı</h4>
+                    <p class="btn-desc">İnsan Genomu Projesi tamamlanarak 3 milyar baz çifti haritalandı.</p>
+                    <span class="btn-badge">Genomik</span>
+                </div>
+            </div>
+            <div class="bt-node right" data-year="2024">
+                <div class="btn-dot"></div>
+                <div class="btn-card">
+                    <span class="btn-year">2024</span>
+                    <h4 class="btn-title">YZ Destekli Hücre Analizi</h4>
+                    <p class="btn-desc">Yapay zeka destekli sistemler, hücre davranışlarını gerçek zamanlı olarak analiz ediyor.</p>
+                    <span class="btn-badge researcher-only hidden">ARAŞTIRMACI VERİSİ</span>
+                    <span class="btn-badge">Biyoteknoloji</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Researcher Mode Extra Data Panel -->
+    <div id="researcherPanel" class="researcher-panel hidden">
+        <div class="rp-header">
+            <span class="lab-dot blink" style="background:#bc13fe;box-shadow:0 0 8px #bc13fe"></span>
+            <span style="color:#bc13fe;font-family:'Outfit',sans-serif;font-size:0.85rem;letter-spacing:2px;text-transform:uppercase;">ARAŞTIRMACI MODU — GELİŞMİŞ VERİLER AKTİF</span>
+        </div>
+        <div class="rp-grid">
+            <div class="rp-card">
+                <span class="rp-icon">🧬</span>
+                <h4>Deneysel Protokoller</h4>
+                <p>CRISPR-Cas9 gen düzenleme deneyleri, optogenetik nöron aktivasyonu, single-cell RNA sekans protokolleri açıldı.</p>
+            </div>
+            <div class="rp-card">
+                <span class="rp-icon">📊</span>
+                <h4>Gizli Biyolojik Metrikler</h4>
+                <p>Hücre içi pH değerleri, membran potansiyeli ölçümleri, mitokondriyal ROS seviyeleri erişime açıldı.</p>
+            </div>
+            <div class="rp-card">
+                <span class="rp-icon">🔬</span>
+                <h4>Laboratuvar Arşivi</h4>
+                <p>1.200+ makale referansı, 40 laboratuvar protokolü ve 8 klinik vaka çalışması sisteme yüklendi.</p>
+            </div>
+            <div class="rp-card">
+                <span class="rp-icon">⚗️</span>
+                <h4>Deneysel Raporlar</h4>
+                <p>Son altı ayın hücre kültürü sonuçları, ilaç etkileşim verileri ve toksisite analizleri erişime açıldı.</p>
+            </div>
+        </div>
+    </div>
+    </main>
+
+    <!-- ====================================================
+         HOLOGRAPHIC BIOLOGICAL QUIZ LABORATORY (MODAL & FAB)
+         ==================================================== -->
+    <button id="quizFab" class="quiz-fab" onclick="toggleQuizModal(true)">
+        <span class="fab-icon">🧠</span>
+    </button>
+
+    <div id="quiz-laboratory-overlay" class="quiz-overlay hidden">
+        <div class="quiz-main-modal">
+            <button class="q-close-btn modal-close-top" onclick="toggleQuizModal(false)">✕</button>
+            <div class="quiz-header">
+                <h2 class="quiz-title">CELL INTELLIGENCE TEST</h2>
+                <p class="quiz-subtitle">Holographic Biological Quiz Laboratory</p>
+            </div>
+            
+            <!-- Dashboard / Category Selector -->
+            <div id="quiz-dashboard" class="quiz-dashboard">
+                <div class="quiz-card qc-neuron" onclick="QuizOS.startExam('neuron')">
+                    <div class="qc-icon">🧠</div>
+                    <h3>Neuron Intelligence</h3>
+                    <p>Sinirsel iletim ve yapı onarım senaryoları.</p>
+                </div>
+                <div class="quiz-card qc-macrophage" onclick="QuizOS.startExam('macrophage')">
+                    <div class="qc-icon">🛡️</div>
+                    <h3>Macrophage Defense</h3>
+                    <p>Bağışıklık tehdit tespiti ve savunma mekanizmaları.</p>
+                </div>
+                <div class="quiz-card qc-mitochondria" onclick="QuizOS.startExam('mitochondria')">
+                    <div class="qc-icon">⚡</div>
+                    <h3>Mitochondria Power</h3>
+                    <p>Hücresel enerji krizleri ve ATP stabilizasyonu.</p>
+                </div>
+                <div class="quiz-card qc-plant" onclick="QuizOS.startExam('plant')">
+                    <div class="qc-icon">🌿</div>
+                    <h3>Plant Cell Biosynthesis</h3>
+                    <p>Fotosentez optimizasyonu ve ışık spektrumu.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Exam Overlay -->
+    <div id="quiz-active-overlay" class="quiz-overlay hidden">
+        <div class="quiz-exam-container">
+            <div class="q-header">
+                <span id="q-category-title">CATEGORY</span>
+                <button class="q-close-btn" onclick="QuizOS.exitExam()">✕</button>
+            </div>
+            
+            <div class="q-ai-host">
+                <div class="q-ai-header">BIO-EXAM AI</div>
+                <div id="q-ai-message" class="q-ai-message">System ready. Select your answer carefully.</div>
+            </div>
+            
+            <div class="q-main-display">
+                <div id="q-scenario" class="q-scenario">Senaryo metni...</div>
+                
+                <div id="q-options" class="q-options">
+                    <button class="q-option-btn" onclick="QuizOS.handleAnswer(0)">A) Option 1</button>
+                    <button class="q-option-btn" onclick="QuizOS.handleAnswer(1)">B) Option 2</button>
+                    <button class="q-option-btn" onclick="QuizOS.handleAnswer(2)">C) Option 3</button>
+                </div>
+            </div>
+            
+            <div class="q-hud">
+                <div class="q-progress-bar"><div id="q-progress-fill" class="q-progress-fill"></div></div>
+                <div class="q-score-disp">Puan: <span id="q-score">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Analysis Module -->
+    <div id="quiz-result-overlay" class="quiz-overlay hidden">
+        <div class="quiz-result-container">
+            <h2 class="qr-title">ANALİZ RAPORU</h2>
+            <div class="qr-score-circle">
+                <span id="qr-score-val">100%</span>
+            </div>
+            <h3 id="qr-rank" class="qr-rank">Biotechnology Expert</h3>
+            <p id="qr-feedback" class="qr-feedback">Excellent performance.</p>
+            <div class="qr-achievements">
+                <h4>KİLİDİ AÇILAN BAŞARILAR</h4>
+                <div id="qr-badges" class="qr-badges-container">
+                    <!-- Badges injected here -->
+                </div>
+            </div>
+            <button class="q-option-btn qr-close" onclick="QuizOS.closeResults()">LABORATUVARA DÖN</button>
+        </div>
+    </div>
+
+    <!-- Cookie Pop-up -->
+    <div id="cookie-popup" class="cookie-popup hidden">
+        <div class="cookie-content">
+            <div class="cookie-icon">🍪</div>
+            <div class="cookie-text">
+                <h4>Hücresel Çerez Politikası</h4>
+                <p>Bu biyolojik ağ (Bio-OS), size en iyi holografik deneyimi sunmak için çerez (hücre kalıntıları) kullanmaktadır. Keşfe devam ederek hücresel veri toplama protokolümüzü kabul etmiş olursunuz.</p>
+            </div>
+        </div>
+        <div class="cookie-actions">
+            <button class="cookie-btn cookie-accept" onclick="acceptCookies()">Kabul Et</button>
+            <button class="cookie-btn cookie-decline" onclick="declineCookies()">Reddet</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
